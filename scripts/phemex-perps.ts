@@ -8,7 +8,7 @@
  * Usage:
  *   npx tsx scripts/phemex-perps.ts                    # all listed USDT-M perps
  *   npx tsx scripts/phemex-perps.ts --symbol BTC       # filter by substring
- *   npx tsx scripts/phemex-perps.ts --decimals 4       # price decimal places (default: 2)
+ *   npx tsx scripts/phemex-perps.ts --decimals 8       # price decimal places (default: 8)
  *   npx tsx scripts/phemex-perps.ts --sort 2xtaker     # sort by 2×Taker
  *   npx tsx scripts/phemex-perps.ts --sort 2xtaker --desc  # sort 2×Taker descending
  *   npx tsx scripts/phemex-perps.ts --json             # raw JSON output
@@ -26,7 +26,7 @@ List USDT-M perpetual futures with price, index, and min trade size.
 
 Options:
   --symbol <kw>     Filter by symbol substring
-  --decimals <N>    Price decimal places (default: 2)
+  --decimals <N>    Price decimal places (default: 8)
   --sort <field>    Sort by: symbol (default) or 2xtaker
   --order <dir>     Sort direction: asc or desc (default: asc)
   --asc             Sort 2×Taker ascending
@@ -60,7 +60,7 @@ async function main(): Promise<void> {
 
   const filterSymbol = getArg("--symbol");
   const decimalsArg = getArg("--decimals");
-  const decimals = decimalsArg ? Math.max(0, parseInt(decimalsArg, 10) || 2) : 2;
+  const decimals = decimalsArg ? Math.max(0, parseInt(decimalsArg, 10) || 8) : 8;
   const asJson = hasFlag("--json");
 
   // ---- Sort by 2×Taker option parsing (flexible) ----
@@ -254,7 +254,7 @@ async function main(): Promise<void> {
   console.log(`\n  ${rows.length} symbol(s)`);
 }
 
-function fmtNum(v: unknown, dec = 2): string {
+function fmtNum(v: unknown, dec = 8): string {
   const n = Number(v);
   return Number.isFinite(n) ? n.toFixed(dec) : "—";
 }
@@ -264,7 +264,7 @@ function fmtLev(v: unknown): string {
   return Number.isFinite(n) && n > 0 ? `${n}×` : "—";
 }
 
-function fmtDelta(v: unknown, dec = 2): string {
+function fmtDelta(v: unknown, dec = 8): string {
   const n = Number(v);
   if (!Number.isFinite(n)) return "—";
   const s = n.toFixed(dec);
